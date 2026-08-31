@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MineVideo Studio</title>
+<style>
+:root{--bg:#08090c;--panel:#12151b;--panel2:#191d25;--line:#2b313d;--text:#f7f8fa;--muted:#9aa2ae;--accent:#ffb21c;--danger:#ff5c5c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,sans-serif}
+body{background:radial-gradient(circle at 50% -12%,#232832 0,#0b0d11 42%,#08090c 100%)}
+a{text-decoration:none;color:inherit}button,input,textarea,select{font:inherit}
+button{color:inherit}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:105px}
+.topbar{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 12px) 18px 12px;background:rgba(8,9,12,.9);backdrop-filter:blur(20px);border-bottom:1px solid #171a20;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:.6px}.brand span{color:var(--accent)}
+.icon-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:15px;background:#171a21;display:grid;place-items:center}
+.page{display:none;padding:16px 18px}.page.active{display:block}
+.hero{padding:18px 2px 8px}.eyebrow{font-size:11px;color:var(--accent);font-weight:900;letter-spacing:1.35px}.hero h1{font-size:32px;line-height:1.04;margin:8px 0;letter-spacing:-.7px}.hero p,.muted{color:var(--muted);line-height:1.45;font-size:14px}
+.primary,.secondary,.tile,.navitem{touch-action:manipulation}
+.primary{display:block;width:100%;border:0;border-radius:17px;padding:16px 18px;background:linear-gradient(135deg,#ffd25f,#ffac0a);color:#17120a;font-weight:900;text-align:center}
+.secondary{display:block;width:100%;border:1px solid #353c48;border-radius:15px;padding:14px;background:#181b22;font-weight:800;text-align:center}
+.card{background:linear-gradient(180deg,#181b22,#111319);border:1px solid var(--line);border-radius:20px;padding:16px;margin:13px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:block;min-height:112px;background:linear-gradient(145deg,#171a22,#101218);border:1px solid var(--line);border-radius:20px;padding:16px}
+.tile strong{font-size:25px}.tile b{display:block;margin-top:11px;font-size:14px}.tile small{display:block;color:var(--muted);margin-top:5px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.section-title h2{margin:0;font-size:21px}.badge{font-size:11px;color:var(--accent);border:1px solid #5d4719;background:#241c0b;border-radius:999px;padding:6px 9px;font-weight:900}
+.back{display:inline-block;background:none;border:0;padding:5px 0;color:#aeb5c0;font-weight:800}
+.field{margin:14px 0}.field label{display:block;color:#adb5c0;font-size:12px;font-weight:800;margin-bottom:7px}
+input,textarea,select{width:100%;border:1px solid #313844;background:#0c0f13;color:white;border-radius:14px;padding:13px;outline:none}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+.chips{display:flex;gap:8px;overflow:auto}.chip{border:1px solid #353c47;border-radius:999px;background:#15181e;color:#e3e6eb;padding:9px 13px;font-weight:800;white-space:nowrap}.chip.selected{background:var(--accent);border-color:var(--accent);color:#17120a}
+.upload{position:relative;min-height:205px;border:1.5px dashed #47505f;border-radius:18px;background:#0b0e12;display:flex;align-items:center;justify-content:center;text-align:center;color:#a7aeba;overflow:hidden}
+.upload img{display:block;width:100%;max-height:420px;object-fit:contain}
+.filepick{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.status{margin-top:8px;font-size:12px;color:var(--muted)}
+.scene{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #252b34}.scene:last-child{border:0}.scene .num{width:48px;height:42px;border-radius:11px;background:#272d37;display:grid;place-items:center;font-size:11px;font-weight:900}.scene b{font-size:13px}.scene small{display:block;color:var(--muted);font-size:12px;line-height:1.35;margin-top:4px}
+.preview{height:230px;border:1px solid #2b313c;border-radius:18px;background:linear-gradient(135deg,#1b2029,#0e1015);display:grid;place-items:center;text-align:center;color:#b7bec8}
+.timeline{display:flex;gap:7px;overflow:auto;margin-top:12px}.timeline span{white-space:nowrap;background:#252b35;border:1px solid #353d49;border-radius:10px;padding:14px 12px;font-size:11px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:auto;z-index:30;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:rgba(9,10,13,.94);backdrop-filter:blur(22px);border-top:1px solid #1c2028;display:flex;justify-content:space-around}
+.navitem{border:0;background:transparent;text-align:center;color:#9ca4af;min-width:65px;font-size:18px}.navitem small{display:block;font-size:10px;margin-top:3px}.navitem.active{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(10px);opacity:0;z-index:99;background:#242a33;border:1px solid #3b424e;border-radius:13px;padding:11px 14px;font-size:13px;transition:.2s;pointer-events:none;max-width:88%;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.66);display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{width:100%;max-width:520px;background:#12151b;border-radius:24px 24px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);border:1px solid var(--line)}
+.sheet h3{margin:0 0 10px}.sheet .secondary{margin-top:10px}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand">MINE<span>VIDEO</span></div>
+  <button class="icon-btn" data-go="home">⌂</button>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero"><div class="eyebrow">AI VIDEO STUDIO · V1.2</div><h1>Создавай видео<br>прямо с iPhone.</h1><p>Реклама, Reels, мини-фильмы и оживление фотографий.</p></div>
+  <button class="primary" data-go="new">＋ Новый проект</button>
+  <div class="section-title"><h2>Быстрый старт</h2><span class="badge">STABLE</span></div>
+  <div class="grid">
+    <button class="tile" data-mode="image"><strong>🖼️</strong><b>Оживить фото</b><small>Image → Video</small></button>
+    <button class="tile" data-mode="ad"><strong>📢</strong><b>Создать рекламу</b><small>Сценарий → ролик</small></button>
+    <button class="tile" data-mode="social"><strong>📱</strong><b>Reels / Shorts</b><small>Вертикальный формат</small></button>
+    <button class="tile" data-mode="film"><strong>🎬</strong><b>Мини-фильм</b><small>До 5 минут</small></button>
+  </div>
+</section>
+
+<section class="page" id="new">
+  <button class="back" data-go="home">← Назад</button>
+  <div class="hero"><div class="eyebrow">ШАГ 1 ИЗ 4</div><h1>Новый проект</h1></div>
+  <div class="card">
+    <div class="field"><label>Название</label><input id="projectTitle" value="Мой первый ролик"></div>
+    <div class="field"><label>Тип проекта</label><select id="projectType"><option>Реклама</option><option>Оживить фото</option><option>Поздравление</option><option>Reels / Shorts</option><option>Мини-фильм</option></select></div>
+    <div class="field"><label>Длительность</label><select id="duration"><option>15 секунд</option><option selected>30 секунд</option><option>60 секунд</option><option>2 минуты</option><option>3 минуты</option><option>5 минут</option></select></div>
+    <div class="field"><label>Формат</label><div class="chips"><button class="chip selected" data-ratio="16:9">16:9</button><button class="chip" data-ratio="9:16">9:16</button><button class="chip" data-ratio="1:1">1:1</button></div></div>
+  </div>
+  <button class="primary" id="saveProject">Продолжить →</button>
+</section>
+
+<section class="page" id="director">
+  <button class="back" data-go="home">← На главную</button>
+  <div class="hero"><div class="eyebrow">ШАГ 2 ИЗ 4</div><h1>AI-режиссёр</h1><p>Опиши идею обычными словами.</p></div>
+  <div class="card">
+    <div class="field"><label>Что должно происходить?</label><textarea id="idea">Три шахтёра поворачиваются к камере, улыбаются и машут рукой. Кинематографичная атмосфера Норильского рудника.</textarea></div>
+    <div class="field"><label>Стиль</label><select id="style"><option>Кинематографичный</option><option>Premium-реклама</option><option>Документальный</option><option>Динамичный</option></select></div>
+    <div class="field"><label>Озвучка</label><select id="voice"><option>Без озвучки</option><option>Мужской русский</option><option>Женский русский</option></select></div>
+    <div class="field"><label>Исходное изображение</label>
+      <div class="upload" id="uploadBox">
+        <div id="uploadPlaceholder">＋<br><b>Выбрать фото из галереи</b><br><small>Нажми сюда</small></div>
+        <input class="filepick" id="photoInput" type="file" accept="image/*">
+      </div>
+      <div class="status" id="photoStatus">Фото пока не выбрано.</div>
+    </div>
+  </div>
+  <button class="primary" id="makeScript">Создать сценарий →</button>
+</section>
+
+<section class="page" id="scenes">
+  <button class="back" data-go="director">← Назад</button>
+  <div class="hero"><div class="eyebrow">ШАГ 3 ИЗ 4</div><h1>Сценарий и сцены</h1><p>Сцены формируются из твоего описания.</p></div>
+  <div class="card" id="sceneList"></div>
+  <button class="primary" id="generateVideo">▶ Создать видео</button>
+  <div class="status" style="margin-top:10px">Реальный AI-backend пока не подключён. Кнопка проверяет готовность проекта и показывает следующий технический шаг.</div>
+</section>
+
+<section class="page" id="editor">
+  <button class="back" data-go="scenes">← Назад</button>
+  <div class="hero"><div class="eyebrow">ШАГ 4 ИЗ 4</div><h1>Монтаж</h1><p>Музыка, субтитры и подготовка экспорта.</p></div>
+  <div class="preview"><div>▶<br><small id="previewText">Предпросмотр появится после подключения AI-видеогенератора</small></div></div>
+  <div class="card"><b>Timeline</b><div class="timeline" id="timeline"></div></div>
+  <div class="row">
+    <button class="secondary" id="musicBtn">🎵 Музыка</button>
+    <button class="secondary" id="subsBtn">CC Субтитры</button>
+  </div>
+  <div style="height:12px"></div>
+  <button class="primary" id="exportBtn">⬇ Экспорт проекта</button>
+</section>
+</main>
+
+<nav class="bottomnav">
+  <button class="navitem active" data-go="home">⌂<small>Главная</small></button>
+  <button class="navitem" data-go="new">＋<small>Проект</small></button>
+  <button class="navitem" data-go="scenes">🎬<small>Сцены</small></button>
+  <button class="navitem" data-go="editor">✂<small>Монтаж</small></button>
+</nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="musicModal"><div class="sheet">
+  <h3>🎵 Музыка</h3>
+  <p class="muted">Можно выбрать аудиофайл с iPhone. Он сохранится только в текущей вкладке.</p>
+  <input id="musicInput" type="file" accept="audio/*">
+  <audio id="audioPreview" controls style="width:100%;margin-top:12px;display:none"></audio>
+  <button class="secondary" data-close="musicModal">Готово</button>
+</div></div>
+
+<div class="modal" id="subsModal"><div class="sheet">
+  <h3>CC Субтитры</h3>
+  <textarea id="subsText" placeholder="Введи текст субтитров..."></textarea>
+  <button class="primary" id="saveSubs">Сохранить субтитры</button>
+  <button class="secondary" data-close="subsModal">Закрыть</button>
+</div></div>
+
+<script>
+(function(){
+  const state={
+    mode:'image', ratio:'16:9', photoData:null, photoName:null,
+    title:'Мой первый ролик', type:'Реклама', duration:'30 секунд',
+    idea:'', scenes:[], subtitles:''
+  };
+
+  const pages=[...document.querySelectorAll('.page')];
+  const navs=[...document.querySelectorAll('.navitem')];
+  const toastEl=document.getElementById('toast');
+
+  function toast(msg){
+    toastEl.textContent=msg;toastEl.classList.add('show');
+    clearTimeout(window.__toast);window.__toast=setTimeout(()=>toastEl.classList.remove('show'),1800);
+  }
+
+  function go(id){
+    if(!document.getElementById(id)) id='home';
+    pages.forEach(p=>p.classList.toggle('active',p.id===id));
+    navs.forEach(n=>n.classList.toggle('active',n.dataset.go===id));
+    history.replaceState(null,'','#'+id);
+    window.scrollTo(0,0);
+  }
+
+  document.addEventListener('click',e=>{
+    const goBtn=e.target.closest('[data-go]');
+    if(goBtn){e.preventDefault();go(goBtn.dataset.go);return}
+
+    const mode=e.target.closest('[data-mode]');
+    if(mode){
+      state.mode=mode.dataset.mode;
+      const map={image:'Оживить фото',ad:'Реклама',social:'Reels / Shorts',film:'Мини-фильм'};
+      document.getElementById('projectType').value=map[state.mode];
+      go('director');return;
+    }
+
+    const ratio=e.target.closest('[data-ratio]');
+    if(ratio){
+      document.querySelectorAll('[data-ratio]').forEach(x=>x.classList.remove('selected'));
+      ratio.classList.add('selected');state.ratio=ratio.dataset.ratio;return;
+    }
+
+    const close=e.target.closest('[data-close]');
+    if(close){document.getElementById(close.dataset.close).classList.remove('show')}
+  });
+
+  window.addEventListener('hashchange',()=>go((location.hash||'#home').slice(1).split('?')[0]));
+
+  document.getElementById('saveProject').addEventListener('click',()=>{
+    state.title=document.getElementById('projectTitle').value.trim()||'Без названия';
+    state.type=document.getElementById('projectType').value;
+    state.duration=document.getElementById('duration').value;
+    try{localStorage.setItem('minevideo_project',JSON.stringify({title:state.title,type:state.type,duration:state.duration,ratio:state.ratio}))}catch(e){}
+    toast('Проект сохранён');go('director');
+  });
+
+  const photoInput=document.getElementById('photoInput');
+  const uploadBox=document.getElementById('uploadBox');
+  const photoStatus=document.getElementById('photoStatus');
+
+  photoInput.addEventListener('change',()=>{
+    const f=photoInput.files&&photoInput.files[0];
+    if(!f){photoStatus.textContent='Фото не выбрано.';return}
+    if(!f.type.startsWith('image/')){photoStatus.textContent='Нужен файл изображения.';return}
+    photoStatus.textContent='Читаю изображение…';
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      state.photoData=ev.target.result;state.photoName=f.name;
+      uploadBox.querySelectorAll(':scope > *:not(input)').forEach(x=>x.remove());
+      const img=document.createElement('img');img.src=state.photoData;img.alt='Выбранное фото';
+      uploadBox.insertBefore(img,photoInput);
+      photoStatus.textContent='Фото загружено: '+f.name;
+      toast('Фото загружено');
+    };
+    reader.onerror=()=>{photoStatus.textContent='Ошибка чтения файла. Попробуй другое фото.'};
+    reader.readAsDataURL(f);
+  });
+
+  function makeScenes(){
+    state.idea=document.getElementById('idea').value.trim()||'Кинематографичная сцена';
+    const base=state.idea;
+    state.scenes=[
+      ['01','0:00–0:05','Установочный кадр','Показываем окружение и задаём атмосферу.'],
+      ['02','0:05–0:12','Главное действие',base],
+      ['03','0:12–0:22','Развитие','Крупнее показываем главное действие и эмоцию.'],
+      ['04','0:22–0:30','Финал','Финальный кадр и завершение ролика.']
+    ];
+    const list=document.getElementById('sceneList');
+    list.innerHTML=state.scenes.map(s=>`<div class="scene"><div class="num">${s[0]}</div><div><b>${s[1]} · ${s[2]}</b><small>${s[3]}</small></div></div>`).join('');
+    document.getElementById('timeline').innerHTML=state.scenes.map((s,i)=>`<span>Сцена ${i+1}</span>`).join('');
+  }
+
+  document.getElementById('makeScript').addEventListener('click',()=>{
+    makeScenes();toast('Сценарий создан');go('scenes');
+  });
+
+  document.getElementById('generateVideo').addEventListener('click',()=>{
+    if(!state.scenes.length) makeScenes();
+    if(state.mode==='image' && !state.photoData){
+      toast('Сначала добавь исходное фото');go('director');return;
+    }
+    toast('Интерфейс готов. Следующий этап — подключение AI backend');
+    go('editor');
+  });
+
+  document.getElementById('musicBtn').addEventListener('click',()=>document.getElementById('musicModal').classList.add('show'));
+  document.getElementById('subsBtn').addEventListener('click',()=>document.getElementById('subsModal').classList.add('show'));
+
+  const musicInput=document.getElementById('musicInput');
+  musicInput.addEventListener('change',()=>{
+    const f=musicInput.files&&musicInput.files[0];if(!f)return;
+    const audio=document.getElementById('audioPreview');
+    audio.src=URL.createObjectURL(f);audio.style.display='block';toast('Музыка выбрана');
+  });
+
+  document.getElementById('saveSubs').addEventListener('click',()=>{
+    state.subtitles=document.getElementById('subsText').value;
+    document.getElementById('subsModal').classList.remove('show');toast('Субтитры сохранены');
+  });
+
+  document.getElementById('exportBtn').addEventListener('click',()=>{
+    const exportData={
+      app:'MineVideo Studio',version:'1.2',title:state.title,type:state.type,duration:state.duration,
+      ratio:state.ratio,idea:state.idea,photoName:state.photoName,scenes:state.scenes,subtitles:state.subtitles
+    };
+    const blob=new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='minevideo-project.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    toast('Проект экспортирован');
+  });
+
+  try{
+    const saved=JSON.parse(localStorage.getItem('minevideo_project')||'null');
+    if(saved){
+      if(saved.title) document.getElementById('projectTitle').value=saved.title;
+      if(saved.type) document.getElementById('projectType').value=saved.type;
+      if(saved.duration) document.getElementById('duration').value=saved.duration;
+    }
+  }catch(e){}
+
+  go((location.hash||'#home').slice(1).split('?')[0]);
+})();
+</script>
+</body>
+</html>
