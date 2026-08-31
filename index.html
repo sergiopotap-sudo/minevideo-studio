@@ -61,10 +61,21 @@
           <label>Что должно происходить?<textarea id="idea">Три шахтёра поворачиваются к камере, улыбаются и машут рукой. Кинематографичная атмосфера Норильского рудника.</textarea></label>
           <label>Стиль<select><option>Кинематографичный</option><option>Premium-реклама</option><option>Документальный</option><option>Динамичный</option></select></label>
           <label>Озвучка<select><option>Без озвучки</option><option>Мужской русский</option><option>Женский русский</option></select></label>
-          <label>Исходное изображение
-            <div class="upload" id="upload">＋<br>Выбрать фото из галереи</div>
-            <input id="file" class="file-input" type="file" accept="image/*">
-          </label>
+          <div>
+  <label>Исходное изображение</label>
+
+  <label class="upload" id="upload" for="file">
+    ＋<br>
+    Выбрать фото из галереи
+  </label>
+
+  <input
+    id="file"
+    class="file-input"
+    type="file"
+    accept="image/*"
+  >
+</div>
         </div>
         <a class="primary-btn" href="#scenes">Создать сценарий →</a>
       </section>
