@@ -1,7 +1,14 @@
 :root{--bg:#08090c;--panel:#11141a;--line:#282e39;--text:#f6f7f9;--muted:#959da9;--accent:#ffb21c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:var(--bg)}body{margin:0;background:radial-gradient(circle at 50% -15%,#242933 0,#0b0c10 40%,#08090c 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif}
 a{text-decoration:none;color:inherit}.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:100px}.topbar{position:sticky;top:0;z-index:10;padding:calc(env(safe-area-inset-top) + 12px) 18px 12px;background:rgba(8,9,12,.86);backdrop-filter:blur(20px);border-bottom:1px solid #171a20;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:.6px}.brand span{color:var(--accent)}.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:#171a21;display:grid;place-items:center;font-size:20px}
-.page{display:none;padding:16px 18px}.page:target,.page.active{display:block}.page:first-of-type{display:block}body:has(.page:target) .page:first-of-type{display:none}
+.page{
+  display:none;
+  padding:16px 18px;
+}
+
+.page.active{
+  display:block;
+}
 .hero{padding:18px 2px 8px}.eyebrow{font-size:11px;color:var(--accent);font-weight:900;letter-spacing:1.3px}.hero h1{font-size:32px;line-height:1.04;letter-spacing:-.7px;margin:8px 0}.hero p,.card p{color:var(--muted);line-height:1.45;font-size:14px}
 .primary-btn,.secondary-btn{display:block;text-align:center;border-radius:16px;padding:15px 16px;font-weight:900;margin:12px 0}.primary-btn{background:linear-gradient(135deg,#ffd05b,#ffab0a);color:#17120a}.secondary-btn{background:#171a21;border:1px solid #353c48}.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section-title h2{font-size:20px;margin:0}.section-title span{font-size:11px;border:1px solid #5a451b;background:#241b0a;color:var(--accent);border-radius:99px;padding:6px 9px;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:112px;background:linear-gradient(145deg,#171a22,#101218);border:1px solid var(--line);border-radius:20px;padding:16px}.tile strong{font-size:25px}.tile b{display:block;margin-top:11px;font-size:14px}.tile small{display:block;color:var(--muted);margin-top:5px}.card{background:linear-gradient(180deg,#171a21,#111319);border:1px solid var(--line);border-radius:20px;padding:16px;margin:13px 0}
