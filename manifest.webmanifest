@@ -1,0 +1,10 @@
+{
+  "name": "MineVideo Studio",
+  "short_name": "MineVideo",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#08090c",
+  "theme_color": "#08090c",
+  "lang": "ru",
+  "description": "Мобильная студия AI-видео для iPhone"
+}
