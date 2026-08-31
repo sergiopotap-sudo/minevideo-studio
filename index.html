@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08090c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MineVideo Studio</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">MINE<span>VIDEO</span></div>
+      <a class="icon-btn" href="#home" aria-label="Главная">⌂</a>
+    </header>
+
+    <main>
+      <section class="page active" id="home">
+        <div class="hero">
+          <div class="eyebrow">AI VIDEO STUDIO</div>
+          <h1>Создавай видео<br>прямо с iPhone.</h1>
+          <p>Реклама, Reels, мини-фильмы и оживление фотографий.</p>
+        </div>
+        <a class="primary-btn" href="#new">＋ Новый проект</a>
+
+        <div class="section-title"><h2>Быстрый старт</h2><span>V1</span></div>
+        <div class="grid">
+          <a class="tile" href="#director?mode=image"><strong>🖼️</strong><b>Оживить фото</b><small>Image → Video</small></a>
+          <a class="tile" href="#director?mode=ad"><strong>📢</strong><b>Создать рекламу</b><small>Сценарий → ролик</small></a>
+          <a class="tile" href="#director?mode=social"><strong>📱</strong><b>Reels / Shorts</b><small>Вертикальный формат</small></a>
+          <a class="tile" href="#director?mode=film"><strong>🎬</strong><b>Мини-фильм</b><small>До 5 минут</small></a>
+        </div>
+
+        <div class="section-title"><h2>Последний проект</h2></div>
+        <div class="card">
+          <b>⛏ День шахтёра</b>
+          <p>3 шахтёра · 30 секунд · 16:9</p>
+          <a class="secondary-btn" href="#scenes">Продолжить проект</a>
+        </div>
+      </section>
+
+      <section class="page" id="new">
+        <a class="back" href="#home">← Назад</a>
+        <div class="hero"><div class="eyebrow">ШАГ 1 ИЗ 4</div><h1>Новый проект</h1></div>
+        <div class="card">
+          <label>Название<input id="title" value="Мой первый ролик"></label>
+          <label>Тип<select id="type"><option>Реклама</option><option>Оживить фото</option><option>Поздравление</option><option>Reels / Shorts</option><option>Мини-фильм</option></select></label>
+          <label>Длительность<select><option>15 секунд</option><option selected>30 секунд</option><option>60 секунд</option><option>2 минуты</option><option>3 минуты</option><option>5 минут</option></select></label>
+          <label>Формат<div class="chips"><a class="chip selected" href="#new">16:9</a><a class="chip" href="#new">9:16</a><a class="chip" href="#new">1:1</a></div></label>
+          <label>Качество<select><option>720p — тест</option><option selected>1080p</option><option>4K — финальный рендер</option></select></label>
+        </div>
+        <a class="primary-btn" href="#director">Продолжить →</a>
+      </section>
+
+      <section class="page" id="director">
+        <a class="back" href="#new">← Назад</a>
+        <div class="hero"><div class="eyebrow">ШАГ 2 ИЗ 4</div><h1>AI-режиссёр</h1><p>Опиши идею обычными словами. Технические промпты подготовит программа.</p></div>
+        <div class="card">
+          <label>Что должно происходить?<textarea id="idea">Три шахтёра поворачиваются к камере, улыбаются и машут рукой. Кинематографичная атмосфера Норильского рудника.</textarea></label>
+          <label>Стиль<select><option>Кинематографичный</option><option>Premium-реклама</option><option>Документальный</option><option>Динамичный</option></select></label>
+          <label>Озвучка<select><option>Без озвучки</option><option>Мужской русский</option><option>Женский русский</option></select></label>
+          <label>Исходное изображение
+            <div class="upload" id="upload">＋<br>Выбрать фото из галереи</div>
+            <input id="file" class="file-input" type="file" accept="image/*">
+          </label>
+        </div>
+        <a class="primary-btn" href="#scenes">Создать сценарий →</a>
+      </section>
+
+      <section class="page" id="scenes">
+        <a class="back" href="#director">← Назад</a>
+        <div class="hero"><div class="eyebrow">ШАГ 3 ИЗ 4</div><h1>Сценарий и сцены</h1><p>Короткие сцены будут генерироваться отдельно для стабильного результата.</p></div>
+        <div class="card">
+          <div class="scene"><i>01</i><div><b>0:00–0:05 · Установочный кадр</b><small>Атмосфера рудника, плавное движение камеры.</small></div></div>
+          <div class="scene"><i>02</i><div><b>0:05–0:12 · Главное действие</b><small>Шахтёры начинают поворачиваться к камере.</small></div></div>
+          <div class="scene"><i>03</i><div><b>0:12–0:22 · Приветствие</b><small>Шахтёры улыбаются и машут рукой.</small></div></div>
+          <div class="scene"><i>04</i><div><b>0:22–0:30 · Финал</b><small>Камера отъезжает, появляется поздравительный текст.</small></div></div>
+        </div>
+        <a class="primary-btn" href="#generate">▶ Создать видео</a>
+      </section>
+
+      <section class="page" id="generate">
+        <a class="back" href="#scenes">← Назад</a>
+        <div class="hero"><div class="eyebrow">AI ROUTER</div><h1>Генерация</h1><p>Это пока тестовый экран. Реальный AI-backend подключим следующим этапом.</p></div>
+        <div class="card">
+          <div class="status"><span></span> Подготовка сцен</div>
+          <div class="progress"><i></i></div>
+          <a class="secondary-btn" href="#editor">Открыть монтаж →</a>
+        </div>
+      </section>
+
+      <section class="page" id="editor">
+        <a class="back" href="#scenes">← Назад</a>
+        <div class="hero"><div class="eyebrow">ШАГ 4 ИЗ 4</div><h1>Монтаж</h1><p>Предпросмотр, музыка, субтитры и экспорт.</p></div>
+        <div class="preview">▶<br><small>Предпросмотр видео</small></div>
+        <div class="card"><b>Timeline</b><div class="timeline"><i>Сцена 1</i><i>Сцена 2</i><i>Сцена 3</i><i>Сцена 4</i></div></div>
+        <div class="row"><a class="secondary-btn" href="#editor">🎵 Музыка</a><a class="secondary-btn" href="#editor">CC Субтитры</a></div>
+        <div class="spacer"></div><a class="primary-btn" href="#home">⬇ Экспорт MP4</a>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="#home">⌂<small>Главная</small></a>
+      <a href="#new">＋<small>Проект</small></a>
+      <a href="#scenes">🎬<small>Сцены</small></a>
+      <a href="#editor">✂<small>Монтаж</small></a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
